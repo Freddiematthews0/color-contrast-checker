@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Contrast Checker</title>
+<style>
+body{font-family:Arial;background:#fce7f3;padding:30px}
+main{max-width:450px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{padding:12px;margin:8px 0}
+button{background:#be185d;color:white;border:0;cursor:pointer}
+#preview{padding:25px;text-align:center;margin:15px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Color Contrast Checker</h1>
+<label>Text Color</label><br>
+<input id="fg" value="#000000"><br>
+<label>Background Color</label><br>
+<input id="bg" value="#ffffff"><br>
+<button onclick="check()">Check Contrast</button>
+<div id="preview">Sample Text Preview</div>
+<h3 id="result"></h3>
+</main>
+<script>
+function luminance(hex){
+let c=hex.slice(1).match(/.{2}/g).map(x=>parseInt(x,16)/255);
+c=c.map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
+return .2126*c[0]+.7152*c[1]+.0722*c[2];
+}
+function check(){
+let a=fg.value.trim(),b=bg.value.trim();
+if(!/^#[0-9a-fA-F]{6}$/.test(a)||!/^#[0-9a-fA-F]{6}$/.test(b)){
+result.textContent="Enter valid six-digit HEX colors.";return;
+}
+preview.style.color=a;preview.style.backgroundColor=b;
+let x=luminance(a),y=luminance(b);
+let ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+result.textContent=`Contrast: ${ratio.toFixed(2)}:1 — ${ratio>=4.5?"WCAG AA normal text passes":"WCAG AA normal text does not pass"}`;
+}
+check();
+</script>
+</body>
+</html>
