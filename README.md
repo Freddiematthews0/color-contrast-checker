@@ -7,3 +7,5 @@ Improve color accessibility and text readability.
 ## Key Benefits
 - Better color visibility
 - Improved text readability
+## Future Improvements
+- Add detailed accessibility feedback.
