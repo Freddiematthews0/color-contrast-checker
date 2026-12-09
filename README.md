@@ -9,3 +9,5 @@ Improve color accessibility and text readability.
 - Improved text readability
 ## Future Improvements
 - Add detailed accessibility feedback.
+## Usage Tips
+Choose colors with sufficient contrast for readability.
