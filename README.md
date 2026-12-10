@@ -11,3 +11,5 @@ Improve color accessibility and text readability.
 - Add detailed accessibility feedback.
 ## Usage Tips
 Choose colors with sufficient contrast for readability.
+## Testing Checklist
+- [ ] Check contrast results using black and white colors.
